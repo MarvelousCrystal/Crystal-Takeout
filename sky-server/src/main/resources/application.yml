@@ -1,0 +1,67 @@
+server:
+  port: 8081
+
+spring:
+  profiles:
+    # local 用于加载本机密钥 application-local.yml（已 gitignore，不提交）
+    active: dev,local
+  main:
+    allow-circular-references: true
+  datasource:
+    druid:
+      driver-class-name: ${sky.datasource.driver-class-name}
+      url: jdbc:mysql://${sky.datasource.host}:${sky.datasource.port}/${sky.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${sky.datasource.username}
+      password: ${sky.datasource.password}
+  redis:
+    host: ${sky.redis.host}
+    port: ${sky.redis.port}
+#    password: 123456
+    database: ${sky.redis.database}
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    virtual-host: ${RABBITMQ_VHOST:/}
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.sky.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com:
+      sky:
+        mapper: debug
+        service: info
+        controller: info
+
+sky:
+  jwt:
+    admin-secret-key: itcast
+    admin-ttl: 7200000000
+    admin-token-name: token
+
+#    aws.s3.bucket-name=your-bucket-name
+#    aws.s3.region=your-region
+#    aws.access-key-id=your-access-key-id
+#    aws.secret-access-key=your-secret-access-key
+
+
+#  aws:
+#    access-key: ${sky.aws.access-key}
+#    secret-key: ${sky.aws.secret-key}
+#    s3:
+#      bucket: ${sky.aws.s3.bucket}
+#      region: ${sky.aws.s3.region }
+
+  aws:
+    access-key: ${SKY_AWS_ACCESS_KEY:}
+    secret-key: ${SKY_AWS_SECRET_KEY:}
+    s3:
+      bucket: ${SKY_AWS_S3_BUCKET:proficientcrystal}
+      region: ${SKY_AWS_S3_REGION:us-west-1}

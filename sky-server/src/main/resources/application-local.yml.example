@@ -1,0 +1,9 @@
+# 本地密钥配置模板：复制此文件为 application-local.yml 并填入真实值
+# application-local.yml 已加入 .gitignore，不会提交到 Git
+sky:
+  aws:
+    access-key: your-aws-access-key-id
+    secret-key: your-aws-secret-access-key
+    s3:
+      bucket: your-bucket-name
+      region: us-west-1

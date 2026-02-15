@@ -1,0 +1,19 @@
+sky:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost
+    port: 3306
+    database: sky_take_out
+    username: root
+    password: Gl13903589706!
+  redis:
+    host: localhost
+    port: 6379
+    database: 1
+
+  aws:
+    access-key: ${SKY_AWS_ACCESS_KEY:}
+    secret-key: ${SKY_AWS_SECRET_KEY:}
+    s3:
+      bucket: ${SKY_AWS_S3_BUCKET:proficientcrystal}
+      region: ${SKY_AWS_S3_REGION:us-west-1}
